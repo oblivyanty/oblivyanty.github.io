@@ -543,9 +543,10 @@ const E = {
   print: (x, y, w, h, moldura = false) => ({ t: 'print', papel: 'print', x, y, w, h, moldura, zoom: 1, cx: 0.5, cy: 0.5, img: null }),
   linha: (papel, x, y, w, esp = 8) => ({ t: 'linha', papel, x, y, w, esp }),
 };
-// cronograma desde 14/12/2026: episódio e corte todo dia, live fixa ter/qui/sáb
-// (as lives bônus de qua/sex não entram: dependem da noite livre, não são promessa)
-const SEMANA = [['12H', 'Episódio novo', 'todo dia'], ['17H', 'Corte', 'todo dia'], ['19H', 'Live', 'ter, qui e sáb']];
+// cronograma desde 15/12/2026: episódio e corte todo dia, live fixa ter/sáb/dom, corte às 23h (logo depois da live)
+// (as lives bônus de qua/sex e o 2º episódio das 15h no fim de semana não entram: dependem da noite livre
+// e da reserva, não são promessa)
+const SEMANA = [['12H', 'Episódio novo', 'todo dia'], ['19H', 'Live', 'ter, sáb e dom'], ['23H', 'Corte', 'todo dia']];
 const MODELOS = {
   aovivo: { nome: 'Ao vivo agora', fam: 'preto', f: {
     story: () => [E.logo(60, 260, 4), E.etq('etq', 60, 372, 'Ao vivo agora', 'live'), E.tit('titulo', 60, 500, 960, 120, 'A live\njá começou'),
